@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AMORIA | Un detalle para ti</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fondo animado -->
+    <video id="fondo" autoplay muted loop playsinline>
+        <source id="fondoFuente" src="" type="video/mp4">
+    </video>
+
+    <div class="oscurecer"></div>
+
+    <!-- Contenido principal -->
+    <main class="contenedor">
+
+        <header>
+            <h1>AMORIA<span>.</span></h1>
+            <p class="subtitulo">UN PEQUEÑO DETALLE PARA TI</p>
+        </header>
+
+        <section class="tarjeta">
+
+            <p id="frase" class="frase"></p>
+
+            <p id="pelicula" class="pelicula"></p>
+
+            <button id="boton"
+                    onclick="mostrarVideo()"
+                    aria-expanded="false"
+                    aria-label="Mostrar el video">
+
+                <span>↓</span>
+                <small>HAY ALGO MÁS</small>
+
+            </button>
+
+            <!-- Video desplegable -->
+            <div id="zonaVideo" class="zona-video">
+
+                <video id="videoPrincipal"
+       controls
+       playsinline
+       preload="none"
+       loop>
+</video>
+            </div>
+
+        </section>
+
+        <footer>
+            HECHO CON CARIÑO ♡
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

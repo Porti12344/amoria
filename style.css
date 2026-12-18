@@ -1,0 +1,201 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #160e16;
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* FONDO ANIMADO */
+#fondo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* CAPA OSCURA */
+.oscurecer {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 8, 15, 0.58);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* CONTENIDO PRINCIPAL */
+.contenedor {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: 42px;
+    letter-spacing: 7px;
+    font-weight: normal;
+}
+
+h1 span {
+    color: #d69bb6;
+}
+
+.subtitulo {
+    font: 10px Arial, sans-serif;
+    letter-spacing: 4px;
+    color: #e2c5d4;
+    margin-top: 10px;
+}
+
+/* TARJETA CENTRAL */
+.tarjeta {
+    width: 100%;
+    max-width: 620px;
+    padding: 35px 25px;
+    background: rgba(42, 24, 39, 0.82);
+    border: 1px solid rgba(226, 190, 210, 0.3);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    animation: aparecer 1.3s ease;
+}
+
+.frase {
+    font-size: clamp(22px, 5vw, 34px);
+    line-height: 1.5;
+    font-style: italic;
+}
+
+.pelicula {
+    margin-top: 20px;
+    color: #d6aec3;
+    font: 12px Arial, sans-serif;
+    letter-spacing: 2px;
+}
+
+/* BOTÓN DE LA FLECHA */
+button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 28px auto 0;
+    padding: 10px;
+    background: none;
+    border: none;
+    color: #edc7dc;
+    cursor: pointer;
+}
+
+button span {
+    font-size: 35px;
+    animation: flotar 1.5s infinite ease-in-out;
+}
+
+button small {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* VIDEO DESPLEGABLE */
+.zona-video {
+    display: none;
+    margin-top: 25px;
+}
+
+.zona-video.visible {
+    display: block;
+    animation: aparecer 1s ease;
+}
+
+
+
+#videoPrincipal {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: auto;
+    max-height: 65vh;
+
+    object-fit: contain;
+
+    margin: 0 auto;
+
+    border-radius: 12px;
+    background: #000;
+}
+
+
+/* PIE DE PÁGINA */
+footer {
+    margin-top: 35px;
+    color: #e0c0d0;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 3px;
+}
+
+/* ANIMACIONES */
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TELEFONOS */
+@media (max-width: 600px) {
+    .contenedor {
+        padding: 25px 15px;
+    }
+
+    .tarjeta {
+        padding: 28px 18px;
+    }
+
+    header {
+        margin-bottom: 25px;
+    }
+}
+
+/* ACCESIBILIDAD */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+    }
+}
