@@ -204,7 +204,7 @@ const modoPrueba = true;
 // 4 = jueves
 // 5 = viernes
 
-const diaPrueba = 2;
+const diaPrueba = 3;
 
 
 // ==================================
