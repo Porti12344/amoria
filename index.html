@@ -1,9 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#160e16">
+    <meta name="description" content="AMORIA | Un pequeño detalle para ti">
 
     <title>AMORIA | Un detalle para ti</title>
 
@@ -12,50 +14,98 @@
 
 <body>
 
-    <!-- Fondo animado -->
-    <video id="fondo" autoplay muted loop playsinline>
+    <!-- INTRO -->
+    <section id="intro" class="intro">
+
+        <video
+            id="videoIntro"
+            playsinline
+            preload="auto"
+        >
+            <source src="media/intro.mp4" type="video/mp4">
+        </video>
+
+        <!-- BOTON PARA INICIAR SI EL NAVEGADOR BLOQUEA EL AUDIO -->
+        <button id="iniciarIntro" class="boton-intro" hidden>
+            TOCAR PARA COMENZAR
+        </button>
+
+        <!-- CUENTA REGRESIVA -->
+        <div id="contadorIntro" class="contador-intro" hidden>
+            5
+        </div>
+
+        <!-- SALTAR INTRO -->
+        <button id="saltarIntro" class="boton-intro" hidden>
+            SALTAR INTRO
+        </button>
+
+    </section>
+
+
+    <!-- FONDO ANIMADO -->
+    <video
+        id="fondo"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+    >
         <source id="fondoFuente" src="" type="video/mp4">
     </video>
 
+    <!-- CAPA OSCURA -->
     <div class="oscurecer"></div>
 
-    <!-- Contenido principal -->
-    <main class="contenedor">
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor" hidden>
 
         <header>
             <h1>AMORIA<span>.</span></h1>
             <p class="subtitulo">UN PEQUEÑO DETALLE PARA TI</p>
         </header>
 
-        <section class="tarjeta">
+        <!-- TARJETA CENTRAL -->
+        <section class="tarjeta" aria-live="polite">
 
             <p id="frase" class="frase"></p>
 
             <p id="pelicula" class="pelicula"></p>
 
-            <button id="boton"
-                    onclick="mostrarVideo()"
-                    aria-expanded="false"
-                    aria-label="Mostrar el video">
+            <!-- BOTÓN PARA DESPLEGAR EL VIDEO -->
+            <button
+                id="boton"
+                type="button"
+                aria-expanded="false"
+                aria-controls="zonaVideo"
+                aria-label="Mostrar el video"
+                hidden
+            >
+                <span class="flecha-circulo">
+                    <span class="flecha-icono">↓</span>
+                </span>
 
-                <span>↓</span>
-                <small>HAY ALGO MÁS</small>
-
+                <small>DESCUBRE ALGO MÁS</small>
             </button>
 
-            <!-- Video desplegable -->
-            <div id="zonaVideo" class="zona-video">
+            <!-- VIDEO DESPLEGABLE -->
+            <div id="zonaVideo" class="zona-video" hidden>
 
-                <video id="videoPrincipal"
-       controls
-       playsinline
-       preload="none"
-       loop>
-</video>
+                <video
+                    id="videoPrincipal"
+                    controls
+                    playsinline
+                    preload="none"
+                    loop
+                >
+                </video>
+
             </div>
 
         </section>
 
+        <!-- PIE DE PÁGINA -->
         <footer>
             HECHO CON CARIÑO ♡
         </footer>

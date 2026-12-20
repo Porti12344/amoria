@@ -1,133 +1,250 @@
 
+
+/* ==================================
+   ESTILOS GENERALES
+================================== */
+
 * {
+    box-sizing: border-box;
+}
+
+html,
+body {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    min-height: 100%;
 }
 
 body {
     min-height: 100vh;
+    min-height: 100svh;
     background: #160e16;
-    color: white;
-    font-family: Georgia, serif;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
     overflow-x: hidden;
 }
 
-/* FONDO ANIMADO */
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================
+   FONDO ANIMADO
+================================== */
+
 #fondo {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 0;
-    pointer-events: none;
+    z-index: -2;
+    background: #160e16;
 }
 
-/* CAPA OSCURA */
+
+/* ==================================
+   CAPA OSCURA
+================================== */
+
 .oscurecer {
     position: fixed;
     inset: 0;
-    background: rgba(15, 8, 15, 0.58);
-    z-index: 1;
-    pointer-events: none;
+    background: rgba(15, 8, 15, 0.64);
+    z-index: -1;
 }
 
-/* CONTENIDO PRINCIPAL */
+
+/* ==================================
+   CONTENEDOR PRINCIPAL
+================================== */
+
 .contenedor {
     position: relative;
-    z-index: 2;
     min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
     padding: 35px 20px;
+
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+
+/* ==================================
+   ENCABEZADO
+================================== */
+
+header {
     text-align: center;
 }
 
-header {
-    margin-bottom: 35px;
-}
-
-h1 {
-    font-size: 42px;
-    letter-spacing: 7px;
+header h1 {
+    margin: 0;
+    font-size: 48px;
     font-weight: normal;
+    letter-spacing: 8px;
+    color: #f5eaf0;
 }
 
-h1 span {
-    color: #d69bb6;
+header h1 span {
+    color: #d6aec3;
 }
 
 .subtitulo {
-    font: 10px Arial, sans-serif;
-    letter-spacing: 4px;
-    color: #e2c5d4;
     margin-top: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #d6aec3;
 }
 
-/* TARJETA CENTRAL */
+
+/* ==================================
+   TARJETA CENTRAL
+================================== */
+
 .tarjeta {
+    position: relative;
     width: 100%;
     max-width: 620px;
-    padding: 35px 25px;
+    padding: 42px 34px;
+
     background: rgba(42, 24, 39, 0.82);
-    border: 1px solid rgba(226, 190, 210, 0.3);
-    border-radius: 16px;
+
+    border: 1px solid rgba(226, 190, 210, 0.42);
+    border-radius: 10px;
+
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.25),
+        0 0 25px rgba(214, 155, 182, 0.06);
+
     animation: aparecer 1.3s ease;
 }
 
-.frase {
-    font-size: clamp(22px, 5vw, 34px);
-    line-height: 1.5;
-    font-style: italic;
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(226, 190, 210, 0.16);
+    border-radius: 5px;
+    pointer-events: none;
 }
+
+
+/* ==================================
+   FRASE
+================================== */
+
+.frase {
+    position: relative;
+    margin: 0;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 3vw, 24px);
+    font-style: italic;
+    line-height: 1.8;
+    text-align: center;
+
+    color: #f5eaf0;
+}
+
+
+/* ==================================
+   PELICULA
+================================== */
 
 .pelicula {
-    margin-top: 20px;
-    color: #d6aec3;
-    font: 12px Arial, sans-serif;
+    position: relative;
+    margin-top: 25px;
+    margin-bottom: 0;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
     letter-spacing: 2px;
+    text-align: center;
+
+    color: #d6aec3;
 }
 
-/* BOTÓN DE LA FLECHA */
-button {
+
+/* ==================================
+   BOTON DE LA FLECHA
+================================== */
+
+#boton {
+    position: relative;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 9px;
+
     margin: 28px auto 0;
-    padding: 10px;
-    background: none;
+    padding: 0;
+
     border: none;
-    color: #edc7dc;
+    background: transparent;
+    color: #f5eaf0;
+
     cursor: pointer;
 }
 
-button span {
-    font-size: 35px;
-    animation: flotar 1.5s infinite ease-in-out;
+.flecha-circulo {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(226, 190, 210, 0.55);
+    border-radius: 50%;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
 }
 
-button small {
-    font-size: 10px;
+.flecha-icono {
+    font-size: 22px;
+    color: #f5eaf0;
+    animation: bajarFlecha 1.5s ease-in-out infinite;
+}
+
+#boton:hover .flecha-circulo {
+    background: rgba(214, 155, 182, 0.15);
+    transform: translateY(3px);
+}
+
+#boton small {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
     letter-spacing: 2px;
+    color: #d6aec3;
 }
 
-/* VIDEO DESPLEGABLE */
+
+/* ==================================
+   VIDEO DESPLEGABLE
+================================== */
+
 .zona-video {
-    display: none;
+    display: block;
+    width: 100%;
     margin-top: 25px;
 }
 
-.zona-video.visible {
-    display: block;
-    animation: aparecer 1s ease;
+#zonaVideo[hidden] {
+    display: none !important;
 }
-
-
 
 #videoPrincipal {
     display: block;
@@ -137,34 +254,32 @@ button small {
 
     height: auto;
     max-height: 65vh;
+    max-height: 65svh;
 
     object-fit: contain;
-
     margin: 0 auto;
 
     border-radius: 12px;
-    background: #000;
+    background: #000000;
 }
 
 
-/* PIE DE PÁGINA */
+/* ==================================
+   PIE DE PAGINA
+================================== */
+
 footer {
-    margin-top: 35px;
-    color: #e0c0d0;
-    font: 10px Arial, sans-serif;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
     letter-spacing: 3px;
+    color: rgba(245, 234, 240, 0.65);
+    text-align: center;
 }
 
-/* ANIMACIONES */
-@keyframes flotar {
-    0%, 100% {
-        transform: translateY(0);
-    }
 
-    50% {
-        transform: translateY(7px);
-    }
-}
+/* ==================================
+   ANIMACIONES DE AMORIA
+================================== */
 
 @keyframes aparecer {
     from {
@@ -178,24 +293,363 @@ footer {
     }
 }
 
-/* TELEFONOS */
+@keyframes bajarFlecha {
+    0%, 100% {
+        transform: translateY(-2px);
+    }
+
+    50% {
+        transform: translateY(4px);
+    }
+}
+
+
+/* ==================================
+   INTRO AMORIA - ESTILO RETRO
+================================== */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #080808;
+    overflow: hidden;
+}
+
+#videoIntro {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #080808;
+}
+
+
+/* ==================================
+   CONTADOR
+================================== */
+
+.contador-intro {
+    position: absolute;
+
+    top: max(25px, env(safe-area-inset-top));
+    right: max(25px, env(safe-area-inset-right));
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: monospace;
+    font-size: 28px;
+    font-weight: bold;
+
+    color: #f5e9cf;
+    background: rgba(12, 12, 12, 0.65);
+
+    border: 1px solid rgba(245, 233, 207, 0.8);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px rgba(245, 233, 207, 0.45),
+        0 0 20px rgba(245, 233, 207, 0.2),
+        inset 0 0 12px rgba(245, 233, 207, 0.08);
+
+    animation:
+        contadorEntrada 0.65s ease both,
+        pulsoContador 2s ease-in-out 0.65s infinite;
+}
+
+.contador-intro.cambio-numero {
+    animation: cambioNumero 0.35s ease both;
+}
+
+.contador-intro.desvanecer {
+    animation: contadorSalida 0.5s ease forwards;
+}
+
+
+/* ==================================
+   BOTONES RETRO
+================================== */
+
+.boton-intro {
+    position: absolute;
+
+    bottom: max(38px, env(safe-area-inset-bottom));
+
+    padding: 15px 23px;
+
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+
+    color: #f5e9cf;
+    background: rgba(12, 12, 12, 0.82);
+
+    border: 1px solid rgba(245, 233, 207, 0.85);
+    border-radius: 3px;
+
+    outline: 1px solid rgba(245, 233, 207, 0.25);
+    outline-offset: 4px;
+
+    box-shadow:
+        0 0 10px rgba(245, 233, 207, 0.2),
+        inset 0 0 12px rgba(245, 233, 207, 0.07);
+
+    text-shadow: 0 0 7px rgba(245, 233, 207, 0.5);
+
+    cursor: pointer;
+
+    animation:
+        botonEntrada 0.8s ease both,
+        brilloBoton 2.5s ease-in-out 0.8s infinite;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.boton-intro:hover {
+    background: rgba(48, 43, 34, 0.9);
+
+    box-shadow:
+        0 0 15px rgba(245, 233, 207, 0.45),
+        0 0 30px rgba(245, 233, 207, 0.15);
+
+    transform: translateY(-2px);
+}
+
+.boton-intro:active {
+    transform: scale(0.96);
+}
+
+
+/* ==================================
+   ANIMACIONES DE LA INTRO
+================================== */
+
+@keyframes contadorEntrada {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulsoContador {
+    0%, 100% {
+        box-shadow:
+            0 0 8px rgba(245, 233, 207, 0.35),
+            0 0 18px rgba(245, 233, 207, 0.12);
+    }
+
+    50% {
+        box-shadow:
+            0 0 14px rgba(245, 233, 207, 0.65),
+            0 0 28px rgba(245, 233, 207, 0.25);
+    }
+}
+
+@keyframes cambioNumero {
+    from {
+        opacity: 0.25;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes contadorSalida {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+}
+
+@keyframes botonEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes brilloBoton {
+    0%, 100% {
+        box-shadow:
+            0 0 8px rgba(245, 233, 207, 0.15),
+            inset 0 0 8px rgba(245, 233, 207, 0.05);
+    }
+
+    50% {
+        box-shadow:
+            0 0 16px rgba(245, 233, 207, 0.4),
+            0 0 28px rgba(245, 233, 207, 0.12),
+            inset 0 0 12px rgba(245, 233, 207, 0.1);
+    }
+}
+
+
+/* ==================================
+   TRANSICION CINEMATOGRAFICA
+================================== */
+
+.intro {
+    opacity: 1;
+    transition: opacity 2.8s ease-in-out;
+}
+
+.intro.saliendo {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.contenedor.entrada-amoria {
+    animation: entradaAmoria 3.2s ease-in-out both;
+}
+
+@keyframes entradaAmoria {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================
+   RESPONSIVE - MOVILES
+================================== */
+
 @media (max-width: 600px) {
+
     .contenedor {
         padding: 25px 15px;
+        gap: 25px;
+    }
+
+    header h1 {
+        font-size: 38px;
+        letter-spacing: 6px;
     }
 
     .tarjeta {
-        padding: 28px 18px;
+        max-width: 480px;
+        padding: 28px 20px;
+        border-radius: 14px;
     }
 
-    header {
-        margin-bottom: 25px;
+    .frase {
+        font-size: 18px;
+    }
+
+    #videoPrincipal {
+        max-height: 55vh;
+        max-height: 55svh;
+    }
+
+    .boton-intro {
+        font-size: 12px;
+        padding: 14px 19px;
+        letter-spacing: 2px;
+    }
+
+    .contador-intro {
+        width: 58px;
+        height: 58px;
+        font-size: 25px;
     }
 }
 
-/* ACCESIBILIDAD */
+
+/* ==================================
+   RESPONSIVE - TABLETS
+================================== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .tarjeta {
+        max-width: 680px;
+        padding: 38px 32px;
+    }
+
+    .frase {
+        font-size: 22px;
+    }
+
+    #videoPrincipal {
+        max-height: 60vh;
+    }
+}
+
+
+/* ==================================
+   PANTALLAS GRANDES
+================================== */
+
+@media (min-width: 1400px) {
+
+    .tarjeta {
+        max-width: 680px;
+    }
+}
+
+
+/* ==================================
+   REDUCIR MOVIMIENTO
+================================== */
+
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
+
+    .tarjeta,
+    .flecha-icono,
+    .contador-intro,
+    .boton-intro {
+        animation: none;
+    }
+
+    .boton-intro {
+        transition: none;
+    }
+
+    .intro {
+        transition: none;
+    }
+
+    .contenedor.entrada-amoria {
+        animation: none;
     }
 }
+
+
+
