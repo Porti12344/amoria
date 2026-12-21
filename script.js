@@ -196,7 +196,7 @@ reproducirIntro();
 // true  = elegir el día manualmente
 // false = utilizar el día real
 
-const modoPrueba = true;
+const modoPrueba = false;
 
 // 1 = lunes
 // 2 = martes
@@ -204,7 +204,7 @@ const modoPrueba = true;
 // 4 = jueves
 // 5 = viernes
 
-const diaPrueba = 4;
+const diaPrueba = 1;
 
 
 // ==================================
@@ -256,14 +256,14 @@ const semana = {
 
 
     5: {
-        frase: "ESCRIBE AQUI TU FRASE DEL VIERNES",
+        frase: "Este lugar, que antes solo guardaba dolor, se convirtió en un lugar cálido y luminoso. Gracias a ti, fui verdaderamente feliz.",
 
-        pelicula: "Película del viernes",
+        pelicula: "Pinceladas de amor",
 
-        ambiente: "media/lluvia.mp4",
+        ambiente: "media/cielo.mp4",
 
-        video: ""
-    }
+        video: "media/pelicula_viernes.mp4"
+    },
 
 };
 
